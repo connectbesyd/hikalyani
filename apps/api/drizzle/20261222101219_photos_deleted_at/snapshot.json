@@ -1,0 +1,47 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "95996bfc-cd0b-4cbb-b51c-1bb2210d61dd",
+  "prevIds": [
+    "abe34d70-1530-4772-974b-ab51723e5060"
+  ],
+  "footprints": [
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "events",
+        "photos_deleted_at"
+      ],
+      "writes": [
+        "s|col|public.events.photos_deleted_at",
+        "n|col|public.events.photos_deleted_at",
+        "e|col|public.events.photos_deleted_at"
+      ],
+      "reads": [
+        "n|tbl|public.events",
+        "n|sch|public"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "events",
+        "name": "photos_deleted_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    }
+  ]
+}

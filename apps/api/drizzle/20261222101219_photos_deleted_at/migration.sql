@@ -1,0 +1,1 @@
+ALTER TABLE "events" ADD COLUMN "photos_deleted_at" timestamp with time zone;

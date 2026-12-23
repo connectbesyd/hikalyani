@@ -1,0 +1,45 @@
+/*
+ * The page an invitation's link shows after it closes (InviteEnded.tsx). It borrows the front
+ * page's look (landing.css): black, white and grey. The only colour is the keepsake card, in the
+ * couple's own theme (--iv-* variables from themeStyle).
+ */
+.lpe-badge {
+  display: inline-flex; align-items: center; gap: 0.45rem;
+  margin: 0 0 1.2rem; padding: 0.4rem 0.85rem 0.4rem 0.5rem;
+  border-radius: 999px; background: var(--lp-soft);
+  font-size: 0.8rem; font-weight: 600; color: var(--lp-ink);
+}
+.lpe-badge span { display: grid; place-items: center; width: 1.3rem; height: 1.3rem; border-radius: 50%; background: var(--lp-ink); color: #fff; font-size: 0.68rem; }
+.lpe-names { white-space: nowrap; }
+.lpe-out { margin-left: 0.45rem; font-size: 0.95em; }
+
+/* The keepsake: a small card of their invitation, resting at the foot of the portrait. */
+.lpe-keepsake {
+  position: absolute; z-index: 2; left: 50%; bottom: -9%;
+  width: 74cqw; padding: 7cqw 6cqw 6cqw;
+  transform: translateX(-50%) rotate(-2.5deg);
+  border-radius: 6cqw; text-align: center;
+  background: var(--iv-bg); color: var(--iv-ink);
+  border: 1px solid var(--iv-line);
+  box-shadow: 0 30px 50px -24px rgb(20 26 46 / 0.45);
+  animation: lpe-rise 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) 0.2s both;
+}
+.lpe-keepsake::before {
+  content: ''; position: absolute; inset: 2.4cqw; border-radius: 4.5cqw;
+  border: 1px solid color-mix(in srgb, var(--iv-accent) 45%, transparent);
+  pointer-events: none;
+}
+.lpe-keepsake-kicker { margin: 0; font-family: 'Montserrat', system-ui, sans-serif; font-size: 2.6cqw; letter-spacing: 0.3em; text-transform: uppercase; color: var(--iv-accent); }
+.lpe-keepsake-names { margin: 2.4cqw 0 1.6cqw; font-family: 'Bodoni Moda', 'Didot', Georgia, serif; font-size: 8.4cqw; line-height: 1.08; }
+.lpe-keepsake-date { margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 4.4cqw; color: var(--iv-muted); }
+@keyframes lpe-rise { from { opacity: 0; transform: translate(-50%, 18px) rotate(-2.5deg); } to { opacity: 1; transform: translateX(-50%) rotate(-2.5deg); } }
+@media (prefers-reduced-motion: reduce) { .lpe-keepsake { animation: none; } }
+
+.lpe-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 0.8rem; margin-top: 2rem; }
+.lpe-cta-note { margin: 0 0 0 0.4rem; color: var(--lp-muted); font-size: 0.88rem; }
+.lpe-design { margin: 1.4rem 0 0; color: var(--lp-muted); font-size: 0.82rem; }
+
+@media (max-width: 820px) {
+  .lp-ended .lp-hero-art { margin-bottom: 3.4rem; }
+  .lpe-names { white-space: normal; }
+}

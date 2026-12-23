@@ -1,0 +1,189 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "1f8e5bb0-1bf7-4bdd-a199-150bae009fca",
+  "prevIds": [
+    "d6f810b2-6992-4e9d-b991-fc1b24ec8e13"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "event_cohosts"
+      ],
+      "writes": [
+        "s|tbl|public.event_cohosts",
+        "n|tbl|public.event_cohosts",
+        "e|tbl|public.event_cohosts",
+        "n|rel|public.event_cohosts",
+        "n|type|public.event_cohosts",
+        "n|rel|public.event_cohosts_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "event_cohosts",
+        "event_cohosts_email_idx"
+      ],
+      "writes": [
+        "s|idx|public.event_cohosts_email_idx",
+        "n|idx|public.event_cohosts_email_idx",
+        "e|idx|public.event_cohosts_email_idx",
+        "n|rel|public.event_cohosts_email_idx"
+      ],
+      "reads": [
+        "n|tbl|public.event_cohosts",
+        "n|sch|public",
+        "n|col|public.event_cohosts.email"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "event_cohosts"
+      ],
+      "writes": [
+        "s|fk|public.event_cohosts.event_cohosts_event_id_events_id_fkey",
+        "n|fk|public.event_cohosts.event_cohosts_event_id_events_id_fkey",
+        "e|fk|public.event_cohosts.event_cohosts_event_id_events_id_fkey",
+        "n|con|public.event_cohosts.event_cohosts_event_id_events_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.event_cohosts",
+        "n|sch|public",
+        "n|tbl|public.events",
+        "n|sch|public",
+        "n|col|public.event_cohosts.event_id",
+        "n|col|public.events.id",
+        "e|uniqueness|public.events.id"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "event_cohosts",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "event_cohosts",
+        "name": "event_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "event_cohosts",
+        "name": "email",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "event_cohosts",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "event_cohosts",
+        "name": "event_cohosts_email_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "email",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "event_cohosts",
+        "name": "event_cohosts_event_id_events_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "event_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "events",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "event_cohosts",
+        "name": "event_cohosts_pkey",
+        "columns": [
+          "event_id",
+          "email"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    }
+  ]
+}

@@ -1,0 +1,362 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "23d9c193-59ed-44cd-9e79-05d62fe60f43",
+  "prevIds": [
+    "6f91975f-8146-4d19-bcf8-a9fa57a59236"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "replies"
+      ],
+      "writes": [
+        "s|tbl|public.replies",
+        "n|tbl|public.replies",
+        "e|tbl|public.replies",
+        "n|rel|public.replies",
+        "n|type|public.replies",
+        "n|rel|public.replies_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "replies",
+        "replies_event_id_idx"
+      ],
+      "writes": [
+        "s|idx|public.replies_event_id_idx",
+        "n|idx|public.replies_event_id_idx",
+        "e|idx|public.replies_event_id_idx",
+        "n|rel|public.replies_event_id_idx"
+      ],
+      "reads": [
+        "n|tbl|public.replies",
+        "n|sch|public",
+        "n|col|public.replies.event_id",
+        "n|col|public.replies.created_at"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "replies",
+        "replies_invitation_id_idx"
+      ],
+      "writes": [
+        "s|idx|public.replies_invitation_id_idx",
+        "n|idx|public.replies_invitation_id_idx",
+        "e|idx|public.replies_invitation_id_idx",
+        "n|rel|public.replies_invitation_id_idx"
+      ],
+      "reads": [
+        "n|tbl|public.replies",
+        "n|sch|public",
+        "n|col|public.replies.invitation_id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "replies"
+      ],
+      "writes": [
+        "s|fk|public.replies.replies_event_id_events_id_fkey",
+        "n|fk|public.replies.replies_event_id_events_id_fkey",
+        "e|fk|public.replies.replies_event_id_events_id_fkey",
+        "n|con|public.replies.replies_event_id_events_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.replies",
+        "n|sch|public",
+        "n|tbl|public.events",
+        "n|sch|public",
+        "n|col|public.replies.event_id",
+        "n|col|public.events.id",
+        "e|uniqueness|public.events.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "replies"
+      ],
+      "writes": [
+        "s|fk|public.replies.replies_invitation_id_invitations_id_fkey",
+        "n|fk|public.replies.replies_invitation_id_invitations_id_fkey",
+        "e|fk|public.replies.replies_invitation_id_invitations_id_fkey",
+        "n|con|public.replies.replies_invitation_id_invitations_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.replies",
+        "n|sch|public",
+        "n|tbl|public.invitations",
+        "n|sch|public",
+        "n|col|public.replies.invitation_id",
+        "n|col|public.invitations.id",
+        "e|uniqueness|public.invitations.id"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "replies",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "replies",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "replies",
+        "name": "event_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "replies",
+        "name": "invitation_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "replies",
+        "name": "name",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "replies",
+        "name": "attending",
+        "type": "boolean",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "replies",
+        "name": "meal",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "replies",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "replies",
+        "name": "updated_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "replies",
+        "name": "replies_event_id_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "event_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "created_at",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "replies",
+        "name": "replies_invitation_id_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "invitation_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "replies",
+        "name": "replies_event_id_events_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "event_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "events",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "replies",
+        "name": "replies_invitation_id_invitations_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "invitation_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "invitations",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "SET NULL",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "replies",
+        "name": "replies_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    }
+  ]
+}

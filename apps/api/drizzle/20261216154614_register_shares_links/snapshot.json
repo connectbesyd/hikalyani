@@ -1,0 +1,115 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "e257b85c-94ef-43ee-885e-b426e1a6190f",
+  "prevIds": [
+    "97860de7-42e6-476d-8862-73b393642727"
+  ],
+  "footprints": [
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "invitations",
+        "link_id"
+      ],
+      "writes": [
+        "s|col|public.invitations.link_id",
+        "n|col|public.invitations.link_id",
+        "e|col|public.invitations.link_id"
+      ],
+      "reads": [
+        "n|tbl|public.invitations",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "invitations",
+        "token"
+      ],
+      "writes": [
+        "s|colprop|public.invitations.token.notNull"
+      ],
+      "reads": [
+        "n|tbl|public.invitations",
+        "n|sch|public",
+        "n|col|public.invitations.token"
+      ],
+      "sqlHash": "e570e29c3e02cbeb"
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "invitations"
+      ],
+      "writes": [
+        "s|fk|public.invitations.invitations_link_id_invitations_id_fkey",
+        "n|fk|public.invitations.invitations_link_id_invitations_id_fkey",
+        "e|fk|public.invitations.invitations_link_id_invitations_id_fkey",
+        "n|con|public.invitations.invitations_link_id_invitations_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.invitations",
+        "n|sch|public",
+        "n|tbl|public.invitations",
+        "n|sch|public",
+        "n|col|public.invitations.link_id",
+        "n|col|public.invitations.id",
+        "e|uniqueness|public.invitations.id"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "invitations",
+        "name": "link_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "invitations",
+        "name": "invitations_link_id_invitations_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "link_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "invitations",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "SET NULL",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"invitations\",\"token\"]",
+      "set": {
+        "notNull": false
+      }
+    }
+  ]
+}

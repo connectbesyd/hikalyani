@@ -1,0 +1,14 @@
+{
+  "name": "hikalyani",
+  "private": true,
+  "scripts": {
+    "setup": "npm install && npm --prefix apps/api install && npm --prefix apps/web install",
+    "dev": "concurrently -k -n db,api,web -c blue,green,magenta \"npm --prefix apps/api run db\" \"wait-on tcp:5433 && npm --prefix apps/api run start:dev\" \"npm --prefix apps/web run dev\"",
+    "test": "npm --prefix apps/api test && npm --prefix apps/api run test:e2e && npm --prefix apps/web test",
+    "build": "npm --prefix apps/api run build && npm --prefix apps/web run build"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0",
+    "wait-on": "^9.5.1"
+  }
+}

@@ -1,0 +1,1 @@
+ALTER TABLE "events" ADD COLUMN "template" text DEFAULT 'editorial' NOT NULL;

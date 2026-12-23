@@ -1,0 +1,38 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "97860de7-42e6-476d-8862-73b393642727",
+  "prevIds": [
+    "23d9c193-59ed-44cd-9e79-05d62fe60f43"
+  ],
+  "footprints": [
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "events",
+        "theme"
+      ],
+      "writes": [
+        "s|colprop|public.events.theme.default"
+      ],
+      "reads": [
+        "n|tbl|public.events",
+        "n|sch|public",
+        "n|col|public.events.theme"
+      ],
+      "sqlHash": "8cb81954921f123d"
+    }
+  ],
+  "deltas": [
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"events\",\"theme\"]",
+      "set": {
+        "default": "'olive'"
+      }
+    }
+  ]
+}

@@ -1,0 +1,378 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "d6f810b2-6992-4e9d-b991-fc1b24ec8e13",
+  "prevIds": [
+    "e257b85c-94ef-43ee-885e-b426e1a6190f"
+  ],
+  "footprints": [
+    {
+      "statementType": "drop_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "replies"
+      ],
+      "writes": [
+        "s|fk|public.replies.replies_invitation_id_invitations_id_fkey",
+        "n|fk|public.replies.replies_invitation_id_invitations_id_fkey",
+        "e|fk|public.replies.replies_invitation_id_invitations_id_fkey",
+        "n|con|public.replies.replies_invitation_id_invitations_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.replies",
+        "n|sch|public",
+        "e|col|public.replies.invitation_id"
+      ]
+    },
+    {
+      "statementType": "drop_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "invitations"
+      ],
+      "writes": [
+        "s|fk|public.invitations.invitations_link_id_invitations_id_fkey",
+        "n|fk|public.invitations.invitations_link_id_invitations_id_fkey",
+        "e|fk|public.invitations.invitations_link_id_invitations_id_fkey",
+        "n|con|public.invitations.invitations_link_id_invitations_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.invitations",
+        "n|sch|public",
+        "e|col|public.invitations.link_id"
+      ]
+    },
+    {
+      "statementType": "drop_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "invitation_functions"
+      ],
+      "writes": [
+        "s|tbl|public.invitation_functions",
+        "n|tbl|public.invitation_functions",
+        "e|tbl|public.invitation_functions",
+        "n|rel|public.invitation_functions",
+        "n|type|public.invitation_functions"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_unique",
+      "statementTarget": [
+        "table",
+        "public",
+        "invitations"
+      ],
+      "writes": [
+        "s|uq|public.invitations.invitations_token_key",
+        "n|uq|public.invitations.invitations_token_key",
+        "e|uq|public.invitations.invitations_token_key",
+        "n|con|public.invitations.invitations_token_key",
+        "n|rel|public.invitations_token_key"
+      ],
+      "reads": [
+        "n|tbl|public.invitations",
+        "n|sch|public",
+        "e|col|public.invitations.token"
+      ],
+      "sharedWrites": [
+        "e|uniqueness|public.invitations.token"
+      ]
+    },
+    {
+      "statementType": "drop_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "replies",
+        "replies_invitation_id_idx"
+      ],
+      "writes": [
+        "s|idx|public.replies_invitation_id_idx",
+        "n|idx|public.replies_invitation_id_idx",
+        "e|idx|public.replies_invitation_id_idx",
+        "n|rel|public.replies_invitation_id_idx"
+      ],
+      "reads": [
+        "e|tbl|public.replies",
+        "n|sch|public",
+        "e|col|public.replies.invitation_id"
+      ],
+      "sharedWrites": []
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "events",
+        "slug"
+      ],
+      "writes": [
+        "s|col|public.events.slug",
+        "n|col|public.events.slug",
+        "e|col|public.events.slug"
+      ],
+      "reads": [
+        "n|tbl|public.events",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "invitations",
+        "kind"
+      ],
+      "writes": [
+        "s|col|public.invitations.kind",
+        "n|col|public.invitations.kind",
+        "e|col|public.invitations.kind"
+      ],
+      "reads": [
+        "n|tbl|public.invitations",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "invitations",
+        "token"
+      ],
+      "writes": [
+        "s|col|public.invitations.token",
+        "n|col|public.invitations.token",
+        "e|col|public.invitations.token"
+      ],
+      "reads": [
+        "n|tbl|public.invitations",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "invitations",
+        "all_functions"
+      ],
+      "writes": [
+        "s|col|public.invitations.all_functions",
+        "n|col|public.invitations.all_functions",
+        "e|col|public.invitations.all_functions"
+      ],
+      "reads": [
+        "n|tbl|public.invitations",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "invitations",
+        "link_id"
+      ],
+      "writes": [
+        "s|col|public.invitations.link_id",
+        "n|col|public.invitations.link_id",
+        "e|col|public.invitations.link_id"
+      ],
+      "reads": [
+        "n|tbl|public.invitations",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "replies",
+        "invitation_id"
+      ],
+      "writes": [
+        "s|col|public.replies.invitation_id",
+        "n|col|public.replies.invitation_id",
+        "e|col|public.replies.invitation_id"
+      ],
+      "reads": [
+        "n|tbl|public.replies",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_unique",
+      "statementTarget": [
+        "table",
+        "public",
+        "events"
+      ],
+      "writes": [
+        "s|uq|public.events.events_slug_key",
+        "n|uq|public.events.events_slug_key",
+        "e|uq|public.events.events_slug_key",
+        "n|con|public.events.events_slug_key",
+        "n|rel|public.events_slug_key"
+      ],
+      "reads": [
+        "n|tbl|public.events",
+        "n|sch|public",
+        "n|col|public.events.slug"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "invitations",
+        "invitations_event_id_idx"
+      ],
+      "writes": [
+        "s|idx|public.invitations_event_id_idx",
+        "n|idx|public.invitations_event_id_idx",
+        "e|idx|public.invitations_event_id_idx",
+        "n|rel|public.invitations_event_id_idx"
+      ],
+      "reads": [
+        "n|tbl|public.invitations",
+        "n|sch|public",
+        "n|col|public.invitations.event_id",
+        "n|col|public.invitations.created_at"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "events",
+        "name": "slug",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "events",
+        "name": "events_slug_key",
+        "nameExplicit": false,
+        "columns": [
+          "slug"
+        ],
+        "nullsNotDistinct": false,
+        "entityType": "uniques"
+      }
+    },
+    {
+      "op": "drop",
+      "key": "tables\u0000[\"public\",\"invitation_functions\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"invitation_functions\",\"invitation_id\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"invitation_functions\",\"function_id\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"invitations\",\"kind\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"invitations\",\"token\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"invitations\",\"all_functions\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"replies\",\"invitation_id\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"invitations\",\"link_id\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"invitation_functions_function_idx\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"replies_invitation_id_idx\"]"
+    },
+    {
+      "op": "drop",
+      "key": "fks\u0000[\"public\",\"invitation_functions\",\"invitation_functions_invitation_id_invitations_id_fkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "fks\u0000[\"public\",\"invitation_functions\",\"invitation_functions_function_id_event_functions_id_fkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "fks\u0000[\"public\",\"replies\",\"replies_invitation_id_invitations_id_fkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "fks\u0000[\"public\",\"invitations\",\"invitations_link_id_invitations_id_fkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "pks\u0000[\"public\",\"invitation_functions\",\"invitation_functions_pkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "uniques\u0000[\"public\",\"invitations\",\"invitations_token_key\"]"
+    },
+    {
+      "op": "alter",
+      "key": "indexes\u0000[\"public\",\"invitations_event_id_idx\"]",
+      "set": {
+        "columns": [
+          {
+            "value": "event_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "created_at",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ]
+      }
+    }
+  ]
+}

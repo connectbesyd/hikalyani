@@ -1,0 +1,81 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "dafbf189-7a57-460f-8f96-8c8766558c35",
+  "prevIds": [
+    "ef8f3555-3e36-4a66-aa39-84ae82d5a3e5"
+  ],
+  "footprints": [
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "replies",
+        "adults"
+      ],
+      "writes": [
+        "s|col|public.replies.adults",
+        "n|col|public.replies.adults",
+        "e|col|public.replies.adults"
+      ],
+      "reads": [
+        "n|tbl|public.replies",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "replies",
+        "children"
+      ],
+      "writes": [
+        "s|col|public.replies.children",
+        "n|col|public.replies.children",
+        "e|col|public.replies.children"
+      ],
+      "reads": [
+        "n|tbl|public.replies",
+        "n|sch|public"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "replies",
+        "name": "adults",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "1",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "replies",
+        "name": "children",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    }
+  ]
+}

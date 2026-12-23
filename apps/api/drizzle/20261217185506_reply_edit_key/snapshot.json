@@ -1,0 +1,98 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "f29668e8-cafe-4989-aaae-2222c82e23cf",
+  "prevIds": [
+    "591bfc8a-0ec4-4983-8318-5d67fa14fee9"
+  ],
+  "footprints": [
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "replies",
+        "edit_key"
+      ],
+      "writes": [
+        "s|col|public.replies.edit_key",
+        "n|col|public.replies.edit_key",
+        "e|col|public.replies.edit_key"
+      ],
+      "reads": [
+        "n|tbl|public.replies",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "replies",
+        "replies_event_edit_key_idx"
+      ],
+      "writes": [
+        "s|idx|public.replies_event_edit_key_idx",
+        "n|idx|public.replies_event_edit_key_idx",
+        "e|idx|public.replies_event_edit_key_idx",
+        "n|rel|public.replies_event_edit_key_idx"
+      ],
+      "reads": [
+        "n|tbl|public.replies",
+        "n|sch|public",
+        "n|col|public.replies.event_id",
+        "n|col|public.replies.edit_key"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "replies",
+        "name": "edit_key",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "replies",
+        "name": "replies_event_edit_key_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "event_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "edit_key",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": "edit_key is not null",
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    }
+  ]
+}

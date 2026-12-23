@@ -1,0 +1,887 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "461c66cc-fce5-4d97-bc93-5365a09fce3a",
+  "prevIds": [
+    "3597aa12-2e3f-4e4c-9c04-a40ec89d4276"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "event_partners"
+      ],
+      "writes": [
+        "s|tbl|public.event_partners",
+        "n|tbl|public.event_partners",
+        "e|tbl|public.event_partners",
+        "n|rel|public.event_partners",
+        "n|type|public.event_partners",
+        "n|rel|public.event_partners_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "partner_enquiries"
+      ],
+      "writes": [
+        "s|tbl|public.partner_enquiries",
+        "n|tbl|public.partner_enquiries",
+        "e|tbl|public.partner_enquiries",
+        "n|rel|public.partner_enquiries",
+        "n|type|public.partner_enquiries",
+        "n|rel|public.partner_enquiries_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "partner_reviews"
+      ],
+      "writes": [
+        "s|tbl|public.partner_reviews",
+        "n|tbl|public.partner_reviews",
+        "e|tbl|public.partner_reviews",
+        "n|rel|public.partner_reviews",
+        "n|type|public.partner_reviews",
+        "n|rel|public.partner_reviews_pkey",
+        "n|rel|public.partner_reviews_event_id_key"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "partner_enquiries",
+        "partner_enquiries_profile_idx"
+      ],
+      "writes": [
+        "s|idx|public.partner_enquiries_profile_idx",
+        "n|idx|public.partner_enquiries_profile_idx",
+        "e|idx|public.partner_enquiries_profile_idx",
+        "n|rel|public.partner_enquiries_profile_idx"
+      ],
+      "reads": [
+        "n|tbl|public.partner_enquiries",
+        "n|sch|public",
+        "n|col|public.partner_enquiries.profile_id",
+        "n|col|public.partner_enquiries.created_at"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "partner_reviews",
+        "partner_reviews_profile_idx"
+      ],
+      "writes": [
+        "s|idx|public.partner_reviews_profile_idx",
+        "n|idx|public.partner_reviews_profile_idx",
+        "e|idx|public.partner_reviews_profile_idx",
+        "n|rel|public.partner_reviews_profile_idx"
+      ],
+      "reads": [
+        "n|tbl|public.partner_reviews",
+        "n|sch|public",
+        "n|col|public.partner_reviews.profile_id",
+        "n|col|public.partner_reviews.status",
+        "n|col|public.partner_reviews.created_at"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "event_partners"
+      ],
+      "writes": [
+        "s|fk|public.event_partners.event_partners_event_id_events_id_fkey",
+        "n|fk|public.event_partners.event_partners_event_id_events_id_fkey",
+        "e|fk|public.event_partners.event_partners_event_id_events_id_fkey",
+        "n|con|public.event_partners.event_partners_event_id_events_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.event_partners",
+        "n|sch|public",
+        "n|tbl|public.events",
+        "n|sch|public",
+        "n|col|public.event_partners.event_id",
+        "n|col|public.events.id",
+        "e|uniqueness|public.events.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "event_partners"
+      ],
+      "writes": [
+        "s|fk|public.event_partners.event_partners_profile_id_partner_profiles_id_fkey",
+        "n|fk|public.event_partners.event_partners_profile_id_partner_profiles_id_fkey",
+        "e|fk|public.event_partners.event_partners_profile_id_partner_profiles_id_fkey",
+        "n|con|public.event_partners.event_partners_profile_id_partner_profiles_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.event_partners",
+        "n|sch|public",
+        "n|tbl|public.partner_profiles",
+        "n|sch|public",
+        "n|col|public.event_partners.profile_id",
+        "n|col|public.partner_profiles.id",
+        "e|uniqueness|public.partner_profiles.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "partner_enquiries"
+      ],
+      "writes": [
+        "s|fk|public.partner_enquiries.partner_enquiries_profile_id_partner_profiles_id_fkey",
+        "n|fk|public.partner_enquiries.partner_enquiries_profile_id_partner_profiles_id_fkey",
+        "e|fk|public.partner_enquiries.partner_enquiries_profile_id_partner_profiles_id_fkey",
+        "n|con|public.partner_enquiries.partner_enquiries_profile_id_partner_profiles_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.partner_enquiries",
+        "n|sch|public",
+        "n|tbl|public.partner_profiles",
+        "n|sch|public",
+        "n|col|public.partner_enquiries.profile_id",
+        "n|col|public.partner_profiles.id",
+        "e|uniqueness|public.partner_profiles.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "partner_reviews"
+      ],
+      "writes": [
+        "s|fk|public.partner_reviews.partner_reviews_profile_id_partner_profiles_id_fkey",
+        "n|fk|public.partner_reviews.partner_reviews_profile_id_partner_profiles_id_fkey",
+        "e|fk|public.partner_reviews.partner_reviews_profile_id_partner_profiles_id_fkey",
+        "n|con|public.partner_reviews.partner_reviews_profile_id_partner_profiles_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.partner_reviews",
+        "n|sch|public",
+        "n|tbl|public.partner_profiles",
+        "n|sch|public",
+        "n|col|public.partner_reviews.profile_id",
+        "n|col|public.partner_profiles.id",
+        "e|uniqueness|public.partner_profiles.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "partner_reviews"
+      ],
+      "writes": [
+        "s|fk|public.partner_reviews.partner_reviews_event_id_events_id_fkey",
+        "n|fk|public.partner_reviews.partner_reviews_event_id_events_id_fkey",
+        "e|fk|public.partner_reviews.partner_reviews_event_id_events_id_fkey",
+        "n|con|public.partner_reviews.partner_reviews_event_id_events_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.partner_reviews",
+        "n|sch|public",
+        "n|tbl|public.events",
+        "n|sch|public",
+        "n|col|public.partner_reviews.event_id",
+        "n|col|public.events.id",
+        "e|uniqueness|public.events.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "partner_reviews"
+      ],
+      "writes": [
+        "s|fk|public.partner_reviews.partner_reviews_author_id_users_id_fkey",
+        "n|fk|public.partner_reviews.partner_reviews_author_id_users_id_fkey",
+        "e|fk|public.partner_reviews.partner_reviews_author_id_users_id_fkey",
+        "n|con|public.partner_reviews.partner_reviews_author_id_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.partner_reviews",
+        "n|sch|public",
+        "n|tbl|public.users",
+        "n|sch|public",
+        "n|col|public.partner_reviews.author_id",
+        "n|col|public.users.id",
+        "e|uniqueness|public.users.id"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "event_partners",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "partner_enquiries",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "partner_reviews",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "event_partners",
+        "name": "event_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "event_partners",
+        "name": "profile_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "event_partners",
+        "name": "status",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'pending'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "event_partners",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "event_partners",
+        "name": "updated_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "partner_enquiries",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "partner_enquiries",
+        "name": "profile_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "partner_enquiries",
+        "name": "name",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "partner_enquiries",
+        "name": "phone",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "partner_enquiries",
+        "name": "message",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "partner_enquiries",
+        "name": "event_date",
+        "type": "date",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "partner_enquiries",
+        "name": "status",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'new'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "partner_enquiries",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "partner_reviews",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "partner_reviews",
+        "name": "profile_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "partner_reviews",
+        "name": "event_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "partner_reviews",
+        "name": "author_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "partner_reviews",
+        "name": "event_title",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "partner_reviews",
+        "name": "rating",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "partner_reviews",
+        "name": "comment",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "partner_reviews",
+        "name": "status",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'shown'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "partner_reviews",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "partner_reviews",
+        "name": "updated_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "partner_enquiries",
+        "name": "partner_enquiries_profile_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "profile_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "created_at",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "partner_reviews",
+        "name": "partner_reviews_profile_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "profile_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "status",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "created_at",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "event_partners",
+        "name": "event_partners_event_id_events_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "event_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "events",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "event_partners",
+        "name": "event_partners_profile_id_partner_profiles_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "profile_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "partner_profiles",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "partner_enquiries",
+        "name": "partner_enquiries_profile_id_partner_profiles_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "profile_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "partner_profiles",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "partner_reviews",
+        "name": "partner_reviews_profile_id_partner_profiles_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "profile_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "partner_profiles",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "partner_reviews",
+        "name": "partner_reviews_event_id_events_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "event_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "events",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "SET NULL",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "partner_reviews",
+        "name": "partner_reviews_author_id_users_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "author_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "users",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "SET NULL",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "event_partners",
+        "name": "event_partners_pkey",
+        "columns": [
+          "event_id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "partner_enquiries",
+        "name": "partner_enquiries_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "partner_reviews",
+        "name": "partner_reviews_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "partner_reviews",
+        "name": "partner_reviews_event_id_key",
+        "nameExplicit": false,
+        "columns": [
+          "event_id"
+        ],
+        "nullsNotDistinct": false,
+        "entityType": "uniques"
+      }
+    }
+  ]
+}
