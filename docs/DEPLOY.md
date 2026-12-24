@@ -10,7 +10,7 @@ ideas and the settings below stay the same.
 |---|---|---|
 | Web app | Cloudflare Pages | unlimited bandwidth |
 | API | Render, free web service (Docker) | sleeps after 15 minutes without traffic |
-| Database | Neon, free Postgres | 0.5 GB, sleeps when idle and wakes in about a second |
+| Database | Supabase, free Postgres | 500 MB; pauses after 7 days with no database activity |
 | Photos | Cloudflare R2 | 10 GB, no charge for viewing them |
 | Sign-in | Google sign-in | free, no limit worth worrying about |
 | Keep the API awake, and alerts | UptimeRobot, free | a check every 5 minutes |
@@ -36,20 +36,22 @@ What the free tiers cannot give you:
 - **Slow photo uploads.** The free API has a small share of a CPU, so resizing a big photo can take several
   seconds.
 - **Google accounts only.** People sign in with Google. Anyone without a Google account cannot host.
-- **No real backups.** Neon free only restores the last few hours. Step 11 gives you a weekly backup.
+- **No backups.** Supabase free keeps none. Step 11 gives you a weekly backup.
+- **Pausing.** Supabase pauses a free project after 7 days without database activity. The API's photo clean-up
+  queries the database every 6 hours, which counts as activity. If the project ever pauses, press Restore in Supabase.
 - **No uptime promise** from any of the services.
 
 How far one free server goes: roughly a few hundred hosts and a few thousand guest page views a day. That is
 a guess from the limits above, not a measured number.
 
 When to move up (about $30 to $40 a month): paying customers, or any
-downtime that costs you money. Then: Render Starter (always on), Neon Launch or Supabase Pro (backups).
+downtime that costs you money. Then: Render Starter (always on), Supabase Pro (daily backups, never pauses).
 The app runs as **one** server. Running several needs a shared store for the rate limits first, so do not
 add instances without that change.
 
 ## Before you start
 
-You need accounts at: GitHub, Neon, Cloudflare, Render, Google Cloud (for sign-in) and UptimeRobot. A domain is
+You need accounts at: GitHub, Supabase, Cloudflare, Render, Google Cloud (for sign-in) and UptimeRobot. A domain is
 optional at first (the free pages.dev address works). Optional now: Razorpay (payments).
 
 Keep a private note with every secret you create below. Never put them in GitHub.
@@ -59,12 +61,22 @@ Keep a private note with every secret you create below. Never put them in GitHub
 1. Create a **private** repository and push this project to it.
 3. The folder `apps/api` has a `Dockerfile`, and `apps/web` has the web app.
 
-## Step 2: the database (Neon)
+## Step 2: the database (Supabase)
 
-1. Create a Neon project. Pick the **Singapore** region (closest to India).
-2. Open the connection details. Choose the **direct** connection (not the "pooled" one), and copy the string.
-3. Make sure it ends with `?sslmode=require`. This is your `DATABASE_URL`.
-4. Nothing else to do: the API creates its tables the first time it starts.
+1. Sign up at supabase.com and click **New project**.
+   - Name: `hellokalyani`
+   - Database password: click **Generate a password** and save it in your private note.
+   - Region: **Southeast Asia (Singapore)**, next to the API on Render.
+2. When the project is ready, click **Connect** at the top of the project page.
+3. Choose **Session pooler**. Not "Direct connection" (free Render cannot reach it) and not "Transaction pooler".
+   Copy the URI. It looks like
+   `postgresql://postgres.<project-ref>:[YOUR-PASSWORD]@aws-0-ap-southeast-1.pooler.supabase.com:5432/postgres`
+4. Replace `[YOUR-PASSWORD]` with your database password, without the square brackets. If the password has
+   characters such as `@ # / ?`, reset it to one with only letters and digits, or the address breaks.
+5. Add this to the end: `?uselibpqcompat=true&sslmode=require`. It keeps the connection encrypted; plain
+   `sslmode=require` makes this app reject Supabase's certificate. The whole line is your `DATABASE_URL`.
+6. Nothing else to do: the API creates its tables the first time it starts. Do not create tables in Supabase's
+   Table Editor.
 
 ## Step 3: photo storage (Cloudflare R2)
 
@@ -171,10 +183,10 @@ With no Razorpay keys set, publishing is free.
 
 ## Step 11: backups
 
-Neon free only restores the last few hours, so make your own copy every week.
+Supabase free keeps no backups, so make your own copy every week.
 
 1. Install PostgreSQL's command-line tools on your computer.
-2. Run (use your Neon string):
+2. Run (use your `DATABASE_URL` without the part after `?`):
    `pg_dump "<DATABASE_URL>" --format=custom --file=backup-YYYY-MM-DD.dump`
 3. Keep the file somewhere safe, away from your computer, for example in another R2 bucket.
 4. Once, test that you can restore it into an empty database: `pg_restore --dbname="<new url>" backup.dump`.
@@ -184,7 +196,7 @@ Neon free only restores the last few hours, so make your own copy every week.
 
 - UptimeRobot tells you when the site is down.
 - In Render, open Logs to see errors.
-- Check the Neon and R2 dashboards monthly to see how close you are to the limits.
+- Check the Supabase and R2 dashboards monthly to see how close you are to the limits.
 - Never paste secrets into chat, tickets or GitHub. If one leaks, replace it at the service and in Render.
 
 ## Alternative for the API: Google Cloud Run
@@ -208,6 +220,7 @@ Do not set minimum instances above 0: an always-on instance is not free.
 | API will not start | Read the first error in Render Logs. It names the missing setting (for example `GOOGLE_CLIENT_ID`). |
 | Google says "redirect_uri_mismatch" | The callback address in Google Cloud must match the site exactly, with https and /api/auth/oidc/google/callback. |
 | Google says the app is in testing | Publish the consent screen (step 6, point 3). |
+| API log says "self-signed certificate" or "ENETUNREACH" | Use the Session pooler address, ending with `?uselibpqcompat=true&sslmode=require` (step 2). |
 | Photos upload but do not show | Wrong `S3_ENDPOINT` or token permissions. Check Logs. |
 | Sign-in works but you are signed out on the next page | `WEB_ORIGIN` does not match the address in the browser. Make them identical, with `https`. |
 | Many visitors get "too many requests" | `TRUST_PROXY` is too low, so everyone looks like one visitor. Try `3`. If someone can dodge the limits by sending their own `X-Forwarded-For`, it is too high. |
